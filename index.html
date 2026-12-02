@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#080b09">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="PisSaya">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%232fd37a'/%3E%3Ctext x='50' y='62' font-size='36' font-weight='bold' text-anchor='middle' fill='%2304140a'%3ERp%3C/text%3E%3C/svg%3E">
@@ -322,6 +322,7 @@ case'okmv':v=amt(val('ma'));var er=mv(val('mf'),val('mt'),v);if(er){toast(er);re
 case'whi':var wi=d.id,it=S.tx.filter(function(x){return x.w===wi}).map(function(x){return{t:x.t,d:x.type==='in'?x.a:-x.a,n:x.n}}).concat(S.tl.filter(function(x){return x.w===wi}).map(function(x){return{t:x.t,d:x.d,n:x.n}})).sort(function(a,b){return b.t-a.t}).slice(0,40);
 sheet('<h1>'+esc(WL(wi))+'</h1><small>Saldo '+rp(wb(wi))+'</small>'+(it.length?it.map(function(x){return'<div class="li"><div><b>'+esc(x.n)+'</b><br><small>'+fd(x.t)+'</small></div><b class="'+(x.d<0?'neg':'pos')+'">'+(x.d<0?'−':'+')+rp(Math.abs(x.d))+'</b></div>'}).join(''):'<p class="mu">Belum ada aktivitas.</p>')+'<button class="btn g" data-a="close">Tutup</button><button class="btn g" data-a="wdel" data-id="'+wi+'" data-conf="1">Hapus dompet</button>');break;
 case'wdel':S.w=S.w.filter(function(x){return x.id!==d.id});S.tl=S.tl.filter(function(x){return x.w!==d.id});S.tx.forEach(function(x){if(x.w===d.id)delete x.w});save();close();render();toast('Dompet dihapus');break;
+case'inst':if(DI){DI.prompt();DI=null}else toast('Belum siap diinstal. Lihat status di bawah tombol.');break;
 case'pat':hop(el);var sb=$('sb');if(sb)sb.textContent=say(mood());break;
 case'bk':try{navigator.clipboard.writeText(JSON.stringify(S)).then(function(){toast('Cadangan disalin. Tempel dan simpan di catatan.')},function(){toast('Gagal menyalin')})}catch(e){toast('Gagal menyalin')}break;
 case'rs':try{var o=JSON.parse(val('rs'));if(!o||!o.tx)throw 0;S=Object.assign(D(),o);save();close();render(1);toast('Data dipulihkan')}catch(e){toast('Cadangan tidak valid')}break;
@@ -341,7 +342,7 @@ case'nabung':sheet('<h1>Tambah tabungan</h1>'+ins('fz','Nominal','500rb')+'<butt
 case'oknab':v=amt(val('fz'));if(!v){toast('Nominal belum terbaca');return}nab(v);close();render();toast('💰 Tabungan bertambah '+rp(v));break;
 case'tgdel':S.tg=null;save();render();break;
 case'del':var i=S.tx.findIndex(function(x){return String(x.t)===d.id});if(i>-1){delTx(i);save();render();toast('Catatan dihapus')}break;
-case'settings':sheet('<h1>Pengaturan</h1><div><label>Minggu dimulai hari</label><select id="sw"><option value="1">Senin</option><option value="0">Minggu</option></select></div><div><label>Bulan jatah dimulai tanggal (misalnya tanggal gajian)</label><select id="sd">'+Array.apply(null,Array(28)).map(function(_,i){return'<option>'+(i+1)+'</option>'}).join('')+'</select></div><div><label>Cadangan data</label><button class="btn g" data-a="bk" style="width:100%">Salin cadangan</button><input id="rs" placeholder="Tempel cadangan di sini, lalu Pulihkan" style="margin-top:8px"><button class="btn g" data-a="rs" style="width:100%;margin-top:8px">Pulihkan</button></div><button class="btn" data-a="okset">Simpan</button><button class="btn g" data-a="reset" data-conf="1">Hapus semua data</button>');$('sw').value=S.ws;$('sd').value=S.pd;break;
+case'settings':sheet('<h1>Pengaturan</h1><div><label>Minggu dimulai hari</label><select id="sw"><option value="1">Senin</option><option value="0">Minggu</option></select></div><div><label>Bulan jatah dimulai tanggal (misalnya tanggal gajian)</label><select id="sd">'+Array.apply(null,Array(28)).map(function(_,i){return'<option>'+(i+1)+'</option>'}).join('')+'</select></div><div><label>Instal aplikasi</label><button class="btn g" data-a="inst" style="width:100%">Instal ke layar utama</button><small id="dg" style="display:block;white-space:pre-wrap;margin-top:6px">Memeriksa…</small></div><div><label>Cadangan data</label><button class="btn g" data-a="bk" style="width:100%">Salin cadangan</button><input id="rs" placeholder="Tempel cadangan di sini, lalu Pulihkan" style="margin-top:8px"><button class="btn g" data-a="rs" style="width:100%;margin-top:8px">Pulihkan</button></div><button class="btn" data-a="okset">Simpan</button><button class="btn g" data-a="reset" data-conf="1">Hapus semua data</button>');$('sw').value=S.ws;$('sd').value=S.pd;diag();break;
 case'okset':S.ws=+val('sw');S.pd=+val('sd');save();close();render();toast('Pengaturan disimpan');break;
 case'reset':S=D();try{localStorage.removeItem(K)}catch(e){}$('log').innerHTML='';greet();save();tab='home';close();render();shWel();break;
 case'okwel':v=amt(val('w1'));if(v!==null)S.open+=v-saldo();v=amt(val('w2'));if(v>0)S.lim.day=v;S.init=1;save();close();render();break;
@@ -351,6 +352,8 @@ if(!S.chat.length){greet();save()}
 render(1);
 setTimeout(function(){$('sp').className='out';if(!S.init)shWel();setTimeout(function(){$('sp').style.display='none'},800)},1900);
 try{if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
+var DI=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();DI=e});
+function diag(){var el=$('dg');if(!el)return;var o=[];fetch('manifest.json').then(function(r){o.push('Manifest: '+(r.ok?'OK':'tidak ditemukan ('+r.status+')'))}).catch(function(){o.push('Manifest: gagal dimuat')}).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistration().then(function(r){o.push('Service worker: '+(r?'terdaftar':'belum terdaftar'))}):o.push('Service worker: tidak didukung')}).catch(function(){o.push('Service worker: error')}).then(function(){o.push('Siap diinstal: '+(DI?'ya':'belum'));o.push('Mode: '+((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)?'aplikasi (terinstal)':'browser'));el.textContent=o.join('\n')})}
 </script>
 </body>
 </html>

@@ -8,7 +8,7 @@ Aplikasi pencatat keuangan pribadi dengan maskot Pis. Tema hijau uang dan hitam.
 
 ## Tutorial: pasang di GitHub Pages (gratis)
 
-Kamu butuh **semua file** di folder ini: `index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, dan `README.md`. Nama file harus persis begitu, huruf kecil semua. File selain `index.html` wajib ada supaya aplikasi bisa diinstal.
+Kamu butuh **semua file** di folder ini: `index.html`, `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, dan `README.md`. Nama file harus persis begitu, huruf kecil semua. File selain `index.html` wajib ada supaya aplikasi bisa diinstal.
 
 ### Langkah 1. Buat akun GitHub
 1. Buka https://github.com/signup
@@ -77,7 +77,7 @@ Ganti `USERNAME` dengan username GitHub-mu. Kalau muncul halaman 404, tunggu beb
 | `hapus` | batalkan catatan terakhir |
 
 ## Masalah umum
-- **"This app cannot be installed" / tidak bisa diinstal:** pastikan `manifest.webmanifest`, `sw.js`, dan ketiga file `icon-*.png` sudah ada di repository, di folder yang sama dengan `index.html`. Setelah upload, tunggu 3 menit. Lalu di Chrome buka ⋮ → Info situs (ikon gembok) → Hapus data → buka ulang link, tunggu beberapa detik, dan cek menu ⋮ lagi. Hapus dulu shortcut lama di layar utama.
+- **"This app cannot be installed" / tidak bisa diinstal:** pastikan `manifest.json`, `sw.js`, dan ketiga file `icon-*.png` sudah ada di repository, di folder yang sama dengan `index.html`. Setelah upload, tunggu 3 menit. Lalu di Chrome buka ⋮ → Info situs (ikon gembok) → Hapus data → buka ulang link, tunggu beberapa detik, dan cek menu ⋮ lagi. Hapus dulu shortcut lama di layar utama. Cek juga dengan membuka `LINK-KAMU/manifest.json` di browser: harus tampil teks JSON, bukan 404. Di dalam aplikasi, buka **Beranda → Pengaturan** untuk melihat status instal. Kalau semua OK tapi tetap gagal, penyebabnya HP atau browser (instal butuh Chrome dan Google Play Services). Pakai **Create shortcut** sebagai alternatif.
 - **404 setelah Save:** tunggu 3 menit, pastikan repository **Public** dan file bernama `index.html`.
 - **Tampilan tidak berubah setelah update:** tutup tab lalu buka lagi, atau refresh paksa.
 - **Font terlihat beda:** font dimuat dari internet, jadi butuh koneksi saat pertama buka.
