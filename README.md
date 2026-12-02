@@ -8,7 +8,7 @@ Aplikasi pencatat keuangan pribadi dengan maskot Pis. Tema hijau uang dan hitam.
 
 ## Tutorial: pasang di GitHub Pages (gratis)
 
-Kamu butuh dua file dari folder ini: `index.html` dan `README.md`. Nama `index.html` harus persis begitu, huruf kecil semua.
+Kamu butuh **semua file** di folder ini: `index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, dan `README.md`. Nama file harus persis begitu, huruf kecil semua. File selain `index.html` wajib ada supaya aplikasi bisa diinstal.
 
 ### Langkah 1. Buat akun GitHub
 1. Buka https://github.com/signup
@@ -24,7 +24,7 @@ Kamu butuh dua file dari folder ini: `index.html` dan `README.md`. Nama `index.h
 
 ### Langkah 3. Upload file
 1. Di halaman repository yang masih kosong, tekan link **uploading an existing file**.
-2. Tarik `index.html` dan `README.md` ke kotak upload. Di HP, tekan **choose your files** lalu pilih keduanya.
+2. Tarik semua file ke kotak upload. Di HP, tekan **choose your files** lalu pilih semua file sekaligus.
 3. Tunggu sampai kedua file muncul di daftar.
 4. Di bagian bawah, tekan **Commit changes**.
 
@@ -45,7 +45,7 @@ https://USERNAME.github.io/pissaya/
 Ganti `USERNAME` dengan username GitHub-mu. Kalau muncul halaman 404, tunggu beberapa menit lagi lalu refresh.
 
 ### Langkah 6. Pasang seperti aplikasi di HP
-- **Android (Chrome):** buka linknya, tekan menu ⋮, pilih **Instal aplikasi** atau **Tambahkan ke layar utama**.
+- **Android (Chrome):** buka linknya, tekan menu ⋮, pilih **Instal aplikasi** (Install app). Kalau hanya ada "Create shortcut" atau muncul "This app cannot be installed", lihat bagian Masalah umum di bawah.
 - **iPhone (Safari):** buka linknya, tekan tombol **Bagikan**, pilih **Tambahkan ke Layar Utama**.
 
 ---
@@ -77,6 +77,7 @@ Ganti `USERNAME` dengan username GitHub-mu. Kalau muncul halaman 404, tunggu beb
 | `hapus` | batalkan catatan terakhir |
 
 ## Masalah umum
+- **"This app cannot be installed" / tidak bisa diinstal:** pastikan `manifest.webmanifest`, `sw.js`, dan ketiga file `icon-*.png` sudah ada di repository, di folder yang sama dengan `index.html`. Setelah upload, tunggu 3 menit. Lalu di Chrome buka ⋮ → Info situs (ikon gembok) → Hapus data → buka ulang link, tunggu beberapa detik, dan cek menu ⋮ lagi. Hapus dulu shortcut lama di layar utama.
 - **404 setelah Save:** tunggu 3 menit, pastikan repository **Public** dan file bernama `index.html`.
 - **Tampilan tidak berubah setelah update:** tutup tab lalu buka lagi, atau refresh paksa.
 - **Font terlihat beda:** font dimuat dari internet, jadi butuh koneksi saat pertama buka.
